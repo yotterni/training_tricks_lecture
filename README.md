@@ -2,9 +2,9 @@
 
 ## Run in Colab
 
-1. Upload `06_L_colab.ipynb` to [Google Colab](https://colab.research.google.com/).
+1. [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yotterni/training_tricks_lecture/blob/main/06_L_colab.ipynb)
 2. Select **Runtime → Change runtime type → T4 GPU** (another CUDA GPU works too).
-3. Run the first code cell. Set `REPO_URL` to the HTTPS clone URL of this repo, **or** leave it blank and upload `lecture6.bundle` when prompted. The cell runs `git clone`, checks out the pinned helper revision and installs `requirements-colab.txt`. No SSH keys, Drive mount or model-hub token required for the bundle route.
+3. Leave the default `REPO_URL` unchanged. The setup cell clones this public repository, checks out the tested helper revision, and installs `requirements-colab.txt`. No login or bundle upload required.
 4. **Run all**. Public model weights and `1UBQ.pdb` download on first use (~48 MB). All training, folding, RMSDs and memory peaks are computed in this session. Results and exported PDB/HTML files live on the runtime's temporary disk.
 
 ## What runs
@@ -15,6 +15,6 @@ Training and LoRA implementations are in the notebook. `colab_fold.py` loads and
 
 ## Distribute without hosting
 
-From this repository, `git bundle create lecture6.bundle main` produces a cloneable snapshot. Send **the notebook and the bundle** together. Once the repository is hosted, send just the notebook and the clone URL. No model weights or virtual environments are tracked.
+From this repository, `git bundle create lecture6.bundle main` produces a cloneable snapshot. Send **the notebook and the bundle** together. For this offline Git distribution, clear `REPO_URL` in the setup cell and select the bundle when prompted. For normal use, just share the Colab link above. No model weights or virtual environments are tracked.
 
 Sources: [ESMFold / ESM2](https://github.com/facebookresearch/esm), [ESM2 8M checkpoint](https://huggingface.co/facebook/esm2_t6_8M_UR50D), [ProteinTTT paper](https://arxiv.org/abs/2411.02109), [1UBQ](https://www.rcsb.org/structure/1UBQ).
