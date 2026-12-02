@@ -1,0 +1,10 @@
+# Keep Colab's preinstalled PyTorch/CUDA build (PyTorch >= 2.6).
+transformers==4.48.3
+omegaconf>=2.3,<3
+biopython>=1.83
+plotly>=5.18,<7
+numpy
+matplotlib
+pandas
+safetensors
+scipy

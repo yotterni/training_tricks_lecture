@@ -1,0 +1,8 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.lecture/
+lecture6_helpers/
+assets/
+*.bundle
+*.log
