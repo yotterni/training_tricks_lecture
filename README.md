@@ -9,7 +9,7 @@
 
 ## What runs
 
-The live comparison is plain FT vs activation checkpointing vs rank-16 LoRA: FP32 **Adam**, effective batch **48**, ten updates per method. If memory is limited, the notebook accumulates gradients over microbatches before a single Adam step. The small model is the published **ESMFold structure-module-only 8M / 270K ablation**, not ESMFold v1's 3B encoder. The sequence encoder and corresponding structure head are pretrained; the experimental ubiquitin coordinates are for evaluation only.
+The live comparison is plain FT vs activation checkpointing vs rank-16 LoRA: FP32 **Adam**, effective batch **48**, ten updates per method. If memory is limited, the notebook accumulates gradients over microbatches before a single Adam step. The small model is the published **ESMFold structure-module-only 8M / 270K ablation**, not ESMFold v1's 3B encoder. The sequence encoder and corresponding structure head are pretrained. Select `PDB_ID` and `CHAIN_ID` in the notebook (default `1UBQ:A`; try `1CRN:A`). `pull_protein(id, chain)` returns a sequence; with `with_reference=True` it also returns experimental coordinates for evaluation. `structure.predict(model, sequence, vocab)` folds arbitrary supported sequences without a reference. Unresolved experimental residues are excluded from RMSD, not deleted from the model input.
 
 Training and LoRA implementations are in the notebook. `colab_fold.py` loads and scores the small folding model, `fold_helpers.py` supplies Kabsch alignment, and `protein_views.py` renders the Cα structures without WebGL. The desktop 3B notebook is a separate experiment, not needed by this distribution.
 
